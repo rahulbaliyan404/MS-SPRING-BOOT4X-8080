@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: MS-SPRING-BOOT4X-8080
+
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: api://postgres_users
+          predicates:
+            - Path=/users/**
+
+#        - id: order-service
+#          uri: lb://order-service
+#          predicates:
+#            - Path=/orders/**
+
+    consul:
+      discovery:
+        enabled: true
+
+server:
+  port: 8080
